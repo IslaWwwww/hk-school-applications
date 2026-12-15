@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "香港中小学申请助手",
+  "version": "0.1.0",
+  "description": "上传简历自动解析为结构化档案，在学校申请网页上辅助填写表格；不自动提交、不处理账号密码。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "香港中小学申请助手",
+    "default_popup": "popup/popup.html"
+  }
+}
