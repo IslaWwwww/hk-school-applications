@@ -2,7 +2,7 @@
 
 > 由 `npm run e2e` 自动生成，请勿手工编辑。脚本在真实 Chromium 中加载构建后的浏览器扩展并驱动扩展弹窗完成解析、扫描、填表与撤销。
 
-生成时间：2026-12-15T10:28:29.175Z
+生成时间：2026-12-15T10:48:59.629Z
 
 ### 测试环境与边界
 
@@ -156,7 +156,7 @@
 | D. Sunrise Primary（简繁标签 + 适配器 + 歧义字段禁用 + 列表确认字段）扫描 → 仅自动填写 9 项 → 撤销 | 撤销后仍未触发 submit | 0 | 0 | 通过 |
 | E. 隐私与本地存储：记录人工修正并导出 → 二次确认删除后 storage.local 不再保留档案与修正记录 | 删除前存在本地档案卡片 | 1 | 1 | 通过 |
 | E. 隐私与本地存储：记录人工修正并导出 → 二次确认删除后 storage.local 不再保留档案与修正记录 | 档案记录 1 条人工修正 | 包含「已记录 1 条人工修正」 | 我的档案核心字段13/13已确认·待确认0·已填字段17来源：resume.md·解析方式：本地规则·已记录1条人工修正学生中文姓名StudentName(Chinese)已确认保存原文依据：“\|中文姓名\|何小柔\|”·置信度0.95英文姓Surname已确认保存原文依据：“\|英文全名\|HoSiuYau\|”·置信度0.90英文名GivenName已确认保存原文依据：“\|英文全名\|HoSiuYau\|”·置信度0.90英文全名FullName(English)已确认保存原文依据：“\|英文全名\|HoSiuYau\|”·置信度0.95性别Gender已确认保存原文依据：“\|性别\|女\|”·置信度0.95出生日期DateofBirth已确认保存原文依据：“\|出生日期\|2014-08-09\|”·置信度0.95国籍Nationality已确认保存原文依据：“\|国籍\|英国\|”·置信度0.95邮箱EmailAddress已确认保存原文依据：“\|邮箱\|ho.siuyau@example.com\|”·置信度0.95联络电话ContactTelephone已确认保存手动填写·置信度1.00住址HomeAddress已确认保存原文依据：“\|住址\|Flat12,3ExampleTerrace,MongKok,Kowloon\|”·置信度0.95现读学校CurrentSchool已确认保存原文依据：“\|现读学校\|ExampleCatholicPrimarySchool\|”·置信度0.95年级CurrentGrade已确认保存原文依据：“\|年级\|Primary3\|”·置信度0.95父亲姓名FatherName已确认保存原文依据：“\|父亲\|何志伟\|”·置信度0.95母亲姓名MotherName已确认保存原文依据：“\|母亲\|梁小玲\|”·置信度0.95语言Languages已确认Cantonese、English、Mandarin原文依据：“\|语言\|Cantonese,English,Mandarin\|”·置信度0.92·列表字段暂不支持逐项编辑，可修改简历后重新解析教育经历EducationHistory已确认ExampleCatholicPrimarySchoolPrimary（2021-2025）原文依据：“\|教育经历\|2021-2025ExampleCatholicPrimarySchool（Primary）\|”·置信度0.92·列表字段暂不支持逐项编辑，可修改简历后重新解析奖项与活动Awards&Activities已确认校际绘画比赛优异奖（2024）原文依据：“\|奖项\|2024校际绘画比赛优异奖\|”·置信度0.92·列表字段暂不支持逐项编辑，可修改简历后重新解析导出修正记录删除本地档案 | 通过 |
-| E. 隐私与本地存储：记录人工修正并导出 → 二次确认删除后 storage.local 不再保留档案与修正记录 | 导出文件名 | 包含「hksa-corrections-」 | hksa-corrections-20261215T102828Z.json | 通过 |
+| E. 隐私与本地存储：记录人工修正并导出 → 二次确认删除后 storage.local 不再保留档案与修正记录 | 导出文件名 | 包含「hksa-corrections-」 | hksa-corrections-20261215T104859Z.json | 通过 |
 | E. 隐私与本地存储：记录人工修正并导出 → 二次确认删除后 storage.local 不再保留档案与修正记录 | 导出文件已保存 | true | true | 通过 |
 | E. 隐私与本地存储：记录人工修正并导出 → 二次确认删除后 storage.local 不再保留档案与修正记录 | 导出内容 schema | hksa.corrections.export.v1 | hksa.corrections.export.v1 | 通过 |
 | E. 隐私与本地存储：记录人工修正并导出 → 二次确认删除后 storage.local 不再保留档案与修正记录 | 导出修正条数 | 1 | 1 | 通过 |

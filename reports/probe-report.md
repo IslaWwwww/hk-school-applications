@@ -1,6 +1,6 @@
 # M0 探查报告
 
-> 由 `npm run probe` 生成，请勿手工编辑。目标门户清单与解析方案决策见 `docs/m0-recon.md`。
+> 由 `npm run probe` 生成，请勿手工编辑。目标门户清单与解析方案决策见 `docs/product/m0-recon.md`。
 
 ## 简历解析探查基线
 

@@ -47,7 +47,7 @@ function isMissingFile(error: unknown): boolean {
 
 async function probeResume(): Promise<string | null> {
   const casesDir = path.join(root, 'fixtures', 'resumes');
-  const predictionsDir = path.join(root, 'predictions');
+  const predictionsDir = path.join(root, 'fixtures', 'predictions');
   const entries = await readdir(casesDir, { withFileTypes: true });
   const caseNames = entries
     .filter((entry) => entry.isDirectory())
@@ -74,7 +74,7 @@ async function probeResume(): Promise<string | null> {
       predictionRaw = await readFile(predictionPath, 'utf8');
     } catch (error) {
       if (isMissingFile(error)) {
-        console.warn(`跳过 ${caseName}: 缺少 predictions/${caseName}.json`);
+        console.warn(`跳过 ${caseName}: 缺少 fixtures/predictions/${caseName}.json`);
         continue;
       }
       throw error;
@@ -149,7 +149,7 @@ if (mode === 'all' && parts.length > 0) {
   const header = [
     '# M0 探查报告',
     '',
-    '> 由 `npm run probe` 生成，请勿手工编辑。目标门户清单与解析方案决策见 `docs/m0-recon.md`。',
+    '> 由 `npm run probe` 生成，请勿手工编辑。目标门户清单与解析方案决策见 `docs/product/m0-recon.md`。',
   ].join('\n');
   await writeFile(path.join(reportsDir, 'probe-report.md'), `${header}\n\n${parts.join('\n\n')}\n`);
 }
