@@ -1,0 +1,32 @@
+{
+  "site": "sunrise-primary",
+  "fixture": "index.html",
+  "url": "https://e-admission.sunrise-primary.example.hk/p1/form",
+  "profileCase": "sample-student-f",
+  "adapterId": "sunrise-primary",
+  "expectedSummary": {
+    "total": 13,
+    "auto": 9,
+    "confirm": 2,
+    "ambiguous": 1,
+    "unmatched": 0,
+    "skipped": 1,
+    "existing": 0,
+    "fillable": 11
+  },
+  "fields": {
+    "child_name_zh": { "key": "studentNameZh", "status": "auto", "fillValue": "何小柔" },
+    "birth_name_en": { "key": "fullNameEn", "status": "confirm", "fillValue": "Ho Siu Yau" },
+    "alt_name": { "key": null, "status": "ambiguous", "fillValue": null },
+    "gender": { "key": "gender", "status": "auto", "fillValue": "F" },
+    "dob": { "key": "dateOfBirth", "status": "auto", "fillValue": "2014-08-09" },
+    "nationality": { "key": "nationality", "status": "auto", "fillValue": "British" },
+    "phone": { "key": "phone", "status": "auto", "fillValue": "61230000" },
+    "email": { "key": "email", "status": "auto", "fillValue": "ho.siuyau@example.com" },
+    "address": { "key": "address", "status": "auto", "fillValue": "Flat 12, 3 Example Terrace, Mong Kok, Kowloon" },
+    "current_school": { "key": "currentSchool", "status": "auto", "fillValue": "Example Catholic Primary School" },
+    "current_grade": { "key": "currentGrade", "status": "auto", "fillValue": "Primary 3" },
+    "awards": { "key": "awards", "status": "confirm", "fillValue": "校际绘画比赛优异奖 (2024)" },
+    "declaration": { "key": null, "status": "skipped", "fillValue": null }
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>Brightpath Primary School · Online Application (Fictional Fixture)</title>
+</head>
+<body>
+  <h1>Brightpath Primary School · Online Application</h1>
+  <p>Fictional fixture for M5 matching evaluation. All names, domains and values are placeholders.</p>
+  <form>
+    <section>
+      <h2>Step 1 · Student Particulars</h2>
+
+      <label for="bp-name-zh">申請人中文姓名 Applicant's Name in Chinese</label>
+      <input id="bp-name-zh" name="student_name_zh" type="text" required>
+
+      <label for="bp-surname">英文姓氏 Surname</label>
+      <input id="bp-surname" name="surname" type="text" required>
+
+      <label for="bp-given">英文名字 Given Name</label>
+      <input id="bp-given" name="given_name" type="text" required>
+
+      <label for="bp-birth">Date of Birth (YYYY-MM-DD)</label>
+      <input id="bp-birth" name="date_of_birth" type="date" required>
+
+      <div role="radiogroup" aria-label="Gender 性別">
+        <label><input type="radio" name="gender" value="F"> 女</label>
+        <label><input type="radio" name="gender" value="M"> 男</label>
+      </div>
+
+      <label for="bp-nation">Nationality 國籍</label>
+      <select id="bp-nation" name="nationality">
+        <option value="">--</option>
+        <option value="CN">Chinese</option>
+        <option value="HK">Hong Kong</option>
+        <option value="CA">Canadian</option>
+        <option value="OTHER">Other</option>
+      </select>
+
+      <label for="bp-name-en">Student Name (English)</label>
+      <input id="bp-name-en" name="student_name_en" type="text">
+    </section>
+
+    <section>
+      <h2>Step 2 · Contact</h2>
+
+      <label for="bp-email">聯絡電郵 Contact Email</label>
+      <input id="bp-email" name="email" type="email" value="old.parent@example.com">
+
+      <div id="bp-shadow-host"></div>
+      <script>
+        (function () {
+          var host = document.getElementById('bp-shadow-host');
+          var root = host.attachShadow({ mode: 'open' });
+          root.innerHTML =
+            '<label for="bp-guardian-phone">監護人電話 Guardian Phone</label>' +
+            '<input id="bp-guardian-phone" name="guardian_phone" type="tel">';
+        })();
+      </script>
+
+      <label for="bp-entry">Applying for Entry Level</label>
+      <select id="bp-entry" name="entry_level">
+        <option value="">Please select</option>
+        <option value="p1">Primary 1</option>
+        <option value="p2">Primary 2</option>
+        <option value="p3">Primary 3</option>
+      </select>
+
+      <label><input type="checkbox" name="declaration" value="yes"> I confirm the information is accurate</label>
+    </section>
+
+    <button type="submit">Submit Application</button>
+  </form>
+</body>
+</html>

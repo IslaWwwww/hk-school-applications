@@ -1,0 +1,33 @@
+{
+  "site": "sample-application-form",
+  "fixture": "index.html",
+  "url": "https://admissions.example-school.hk/apply",
+  "profileCase": "sample-student-a",
+  "adapterId": null,
+  "unlabeledFields": 1,
+  "expectedSummary": {
+    "total": 13,
+    "auto": 9,
+    "confirm": 2,
+    "ambiguous": 0,
+    "unmatched": 2,
+    "skipped": 0,
+    "existing": 0,
+    "fillable": 11
+  },
+  "fields": {
+    "student_name_zh": { "key": "studentNameZh", "status": "auto", "fillValue": "陈小美" },
+    "surname": { "key": "surnameEn", "status": "auto", "fillValue": "Chan" },
+    "given_name": { "key": "givenNameEn", "status": "auto", "fillValue": "Siu Mei" },
+    "date_of_birth": { "key": "dateOfBirth", "status": "auto", "fillValue": "2015-03-18" },
+    "gender": { "key": "gender", "status": "auto", "fillValue": "female" },
+    "email": { "key": "email", "status": "auto", "fillValue": "chan.siumei@example.com" },
+    "phone": { "key": "phone", "status": "auto", "fillValue": "+852 6123 4567" },
+    "address": { "key": "address", "status": "auto", "fillValue": "Flat 8B, 12 Example Road, Kowloon Tong, Kowloon" },
+    "current_school": { "key": "currentSchool", "status": "auto", "fillValue": "St. Example Primary School" },
+    "applying_level": { "key": null, "status": "unmatched", "fillValue": null },
+    "hkid_name": { "key": "fullNameEn", "status": "confirm", "fillValue": "Chan Siu Mei" },
+    "home_tel": { "key": "phone", "status": "confirm", "fillValue": "+852 6123 4567" },
+    "f12": { "key": null, "status": "unmatched", "fillValue": null }
+  }
+}

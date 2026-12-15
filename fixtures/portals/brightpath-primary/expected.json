@@ -1,0 +1,30 @@
+{
+  "site": "brightpath-primary",
+  "fixture": "index.html",
+  "url": "https://apply.brightpath-primary.example.hk/admission/form",
+  "profileCase": "sample-student-d",
+  "adapterId": "brightpath-primary",
+  "expectedSummary": {
+    "total": 11,
+    "auto": 8,
+    "confirm": 1,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "skipped": 2,
+    "existing": 1,
+    "fillable": 8
+  },
+  "fields": {
+    "student_name_zh": { "key": "studentNameZh", "status": "auto", "fillValue": "赵小安" },
+    "surname": { "key": "surnameEn", "status": "auto", "fillValue": "Chiu" },
+    "given_name": { "key": "givenNameEn", "status": "auto", "fillValue": "Siu On" },
+    "date_of_birth": { "key": "dateOfBirth", "status": "auto", "fillValue": "2012-06-30" },
+    "gender": { "key": "gender", "status": "auto", "fillValue": "M" },
+    "nationality": { "key": "nationality", "status": "auto", "fillValue": "CA" },
+    "email": { "key": "email", "status": "auto", "fillValue": "chiu.siuon@example.com" },
+    "guardian_phone": { "key": "guardianPhone", "status": "auto", "fillValue": "66778899" },
+    "student_name_en": { "key": "fullNameEn", "status": "confirm", "fillValue": "Chiu, Siu On" },
+    "entry_level": { "key": null, "status": "skipped", "fillValue": null },
+    "declaration": { "key": null, "status": "skipped", "fillValue": null }
+  }
+}

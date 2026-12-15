@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>Harbour Secondary School · S1 Admission (Fictional Fixture)</title>
+</head>
+<body>
+  <h1>Harbour Secondary School · Secondary 1 Admission</h1>
+  <p>Fictional fixture for M5 matching evaluation. All names, domains and values are placeholders.</p>
+  <form>
+    <h2>Student Particulars 學生資料</h2>
+
+    <label for="hs-student-zh">學生姓名（中文）</label>
+    <input id="hs-student-zh" name="student_name_zh" type="text" required>
+
+    <input id="hs-given" name="given_name" type="text" aria-label="Given Name (English)" required>
+
+    <fieldset>
+      <legend>Sex</legend>
+      <label><input type="radio" name="sex" value="F"> 女</label>
+      <label><input type="radio" name="sex" value="M"> 男</label>
+    </fieldset>
+
+    <label for="hs-dob">出生日期 Date of Birth</label>
+    <input id="hs-dob" name="dob" type="date" required>
+
+    <input id="hs-phone" name="student_mobile" type="tel" placeholder="Mobile Phone">
+
+    <label for="hs-hkid">香港身份證號碼 HKID No.</label>
+    <input id="hs-hkid" name="hkid" type="text">
+
+    <label for="hs-bc">出生證明書編號 Birth Certificate No.</label>
+    <input id="hs-bc" name="birth_cert_no" type="text">
+
+    <label for="hs-address">住址 Residential Address</label>
+    <textarea id="hs-address" name="address" rows="2"></textarea>
+
+    <h2>Parent / Guardian 家長資料</h2>
+
+    <label for="hs-guardian">家長姓名（中文） Parent/Guardian Name (Chinese)</label>
+    <input id="hs-guardian" name="guardian_name_zh" type="text">
+
+    <label for="hs-ref">Application Reference No.</label>
+    <input id="hs-ref" name="ref_no" type="text">
+
+    <button type="submit">Submit Application</button>
+  </form>
+</body>
+</html>

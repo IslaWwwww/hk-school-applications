@@ -1,0 +1,19 @@
+{
+  "resume": "resume.md",
+  "fields": {
+    "studentNameZh": "黃小晴",
+    "surnameEn": "Wong",
+    "givenNameEn": "Hiu Ching",
+    "fullNameEn": "Wong Hiu Ching",
+    "gender": "Female",
+    "dateOfBirth": "2013-11-05",
+    "nationality": "Hong Kong",
+    "email": "wong.hiuching@example.com",
+    "phone": "98765432",
+    "address": "Flat 3A, 88 Sample Crescent, Tai Po, New Territories",
+    "currentSchool": "Example Methodist Primary School",
+    "currentGrade": "Primary 4",
+    "fatherNameZh": "黃家強",
+    "motherNameZh": "陳麗芳"
+  }
+}

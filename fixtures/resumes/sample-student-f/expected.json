@@ -1,0 +1,29 @@
+{
+  "resume": "resume.md",
+  "fields": {
+    "studentNameZh": "何小柔",
+    "surnameEn": "Ho",
+    "givenNameEn": "Siu Yau",
+    "fullNameEn": "Ho Siu Yau",
+    "gender": "Female",
+    "dateOfBirth": "2014-08-09",
+    "nationality": "British",
+    "email": "ho.siuyau@example.com",
+    "phone": "61230000",
+    "address": "Flat 12, 3 Example Terrace, Mong Kok, Kowloon",
+    "currentSchool": "Example Catholic Primary School",
+    "currentGrade": "Primary 3",
+    "fatherNameZh": "何志伟",
+    "motherNameZh": "梁小玲",
+    "languages": ["Cantonese", "English", "Mandarin"],
+    "educationHistory": [
+      {
+        "school": "Example Catholic Primary School",
+        "level": "Primary",
+        "startYear": "2021",
+        "endYear": "2025"
+      }
+    ],
+    "awards": [{ "title": "校际绘画比赛优异奖", "year": "2024" }]
+  }
+}

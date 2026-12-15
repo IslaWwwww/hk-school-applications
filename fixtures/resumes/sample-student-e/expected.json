@@ -1,0 +1,13 @@
+{
+  "resume": "resume.md",
+  "fields": {
+    "studentNameZh": "周小希",
+    "surnameEn": "Chow",
+    "givenNameEn": "Siu Hei",
+    "fullNameEn": "Chow Siu Hei",
+    "gender": "Female",
+    "dateOfBirth": "2016-01-22",
+    "email": "chow.siuhei@example.com",
+    "phone": "+852 6011 2233"
+  }
+}

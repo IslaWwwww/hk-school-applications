@@ -1,0 +1,29 @@
+{
+  "site": "harbour-secondary",
+  "fixture": "index.html",
+  "url": "https://admissions.harbour-secondary.example.hk/s1/apply",
+  "profileCase": "sample-student-g",
+  "adapterId": "harbour-secondary",
+  "expectedSummary": {
+    "total": 10,
+    "auto": 7,
+    "confirm": 2,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "skipped": 1,
+    "existing": 0,
+    "fillable": 9
+  },
+  "fields": {
+    "student_name_zh": { "key": "studentNameZh", "status": "auto", "fillValue": "吳小欣" },
+    "given_name": { "key": "givenNameEn", "status": "auto", "fillValue": "Siu Yan" },
+    "sex": { "key": "gender", "status": "auto", "fillValue": "F" },
+    "dob": { "key": "dateOfBirth", "status": "auto", "fillValue": "2011-02-14" },
+    "hkid": { "key": "hkid", "status": "auto", "fillValue": "B987654(3)" },
+    "birth_cert_no": { "key": "birthCertNo", "status": "auto", "fillValue": "BC-EXAMPLE-00456" },
+    "address": { "key": "address", "status": "auto", "fillValue": "Flat 7C, 21 Example Avenue, Causeway Bay, Hong Kong" },
+    "student_mobile": { "key": "phone", "status": "confirm", "fillValue": "+852 6987 6543" },
+    "guardian_name_zh": { "key": "fatherNameZh", "status": "confirm", "fillValue": "吳大偉" },
+    "ref_no": { "key": null, "status": "skipped", "fillValue": null }
+  }
+}

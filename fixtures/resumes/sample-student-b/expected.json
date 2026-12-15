@@ -1,0 +1,19 @@
+{
+  "resume": "resume.md",
+  "fields": {
+    "studentNameZh": "林小乐",
+    "surnameEn": "Lam",
+    "givenNameEn": "Siu Lok",
+    "fullNameEn": "Lam Siu Lok",
+    "gender": "Male",
+    "dateOfBirth": "2014-09-17",
+    "nationality": "Chinese",
+    "email": "lam.siulok@example.com",
+    "phone": "+852 6234 5678",
+    "address": "Room 1203, 45 Sample Street, Sha Tin, New Territories",
+    "currentSchool": "Example Baptist Primary School",
+    "currentGrade": "Primary 6",
+    "fatherNameZh": "林志明",
+    "motherNameZh": "黃美好"
+  }
+}

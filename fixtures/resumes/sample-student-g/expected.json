@@ -1,0 +1,24 @@
+{
+  "resume": "resume.md",
+  "fields": {
+    "studentNameZh": "吳小欣",
+    "surnameEn": "Ng",
+    "givenNameEn": "Siu Yan",
+    "gender": "Female",
+    "dateOfBirth": "2011-02-14",
+    "nationality": "Chinese",
+    "hkid": "B987654(3)",
+    "birthCertNo": "BC-EXAMPLE-00456",
+    "email": "ng.siuyan@example.com",
+    "phone": "+852 6987 6543",
+    "address": "Flat 7C, 21 Example Avenue, Causeway Bay, Hong Kong",
+    "currentSchool": "Example Sacred Heart Primary School",
+    "currentGrade": "Primary 6",
+    "fatherNameZh": "吳大偉",
+    "fatherPhone": "69871111",
+    "fatherOccupation": "商人",
+    "motherNameZh": "李美儀",
+    "motherPhone": "69872222",
+    "motherOccupation": "會計師"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>Sunrise Primary School · P1 Admission (Fictional Fixture)</title>
+</head>
+<body>
+  <h1>Sunrise Primary School · Primary 1 Admission</h1>
+  <p>Fictional fixture for M5 matching evaluation. All names, domains and values are placeholders.</p>
+  <form>
+    <h2>小一入學申請 · 學生資料</h2>
+
+    <label for="sp-name-zh">準小一生中文姓名</label>
+    <input id="sp-name-zh" name="child_name_zh" type="text" required>
+
+    <label for="sp-birth-name-en">出生證明書上英文姓名</label>
+    <input id="sp-birth-name-en" name="birth_name_en" type="text">
+
+    <label for="sp-alt-name">中文姓名 English Name</label>
+    <input id="sp-alt-name" name="alt_name" type="text">
+
+    <label for="sp-gender">性別</label>
+    <select id="sp-gender" name="gender">
+      <option value="">請選擇</option>
+      <option value="F">女</option>
+      <option value="M">男</option>
+    </select>
+
+    <label for="sp-dob">出生日期</label>
+    <input id="sp-dob" name="dob" type="date" required>
+
+    <label for="sp-nationality">國籍</label>
+    <select id="sp-nationality" name="nationality">
+      <option value="">請選擇</option>
+      <option value="British">British 英國</option>
+      <option value="Chinese">Chinese 中國</option>
+      <option value="Other">Other 其他</option>
+    </select>
+
+    <label for="sp-phone">聯絡電話</label>
+    <input id="sp-phone" name="phone" type="tel" required>
+
+    <label for="sp-email">電郵地址</label>
+    <input id="sp-email" name="email" type="email" required>
+
+    <label for="sp-address">住址</label>
+    <textarea id="sp-address" name="address" rows="2"></textarea>
+
+    <label for="sp-current-school">現正就讀小學</label>
+    <input id="sp-current-school" name="current_school" type="text">
+
+    <label for="sp-current-grade">現讀年級</label>
+    <input id="sp-current-grade" name="current_grade" type="text">
+
+    <label for="sp-awards">課外活動及獎項</label>
+    <textarea id="sp-awards" name="awards" rows="3"></textarea>
+
+    <label><input type="checkbox" name="declaration" value="yes"> 本人確認以上資料屬實</label>
+    <input type="hidden" name="form_token" value="fixture-token">
+    <button type="submit">遞交申請</button>
+  </form>
+</body>
+</html>

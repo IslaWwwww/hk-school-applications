@@ -1,0 +1,45 @@
+{
+  "resume": "resume.md",
+  "fields": {
+    "studentNameZh": "赵小安",
+    "surnameEn": "Chiu",
+    "givenNameEn": "Siu On",
+    "fullNameEn": "Chiu, Siu On",
+    "gender": "Male",
+    "dateOfBirth": "2012-06-30",
+    "nationality": "Canadian",
+    "hkid": "A123456(7)",
+    "birthCertNo": "BC-EXAMPLE-00123",
+    "email": "chiu.siuon@example.com",
+    "phone": "+852 6677 8899",
+    "address": "Unit 5, 9 Example Lane, Tsuen Wan, New Territories",
+    "currentSchool": "Example Lutheran Primary School",
+    "currentGrade": "Primary 5",
+    "fatherNameZh": "赵国强",
+    "fatherOccupation": "工程师",
+    "motherNameZh": "孙丽华",
+    "motherOccupation": "教师",
+    "guardianName": "赵国强",
+    "guardianPhone": "66778899",
+    "guardianRelation": "父亲",
+    "languages": ["粤语", "英语", "普通话"],
+    "educationHistory": [
+      {
+        "school": "Example Lutheran Primary School",
+        "level": "Primary",
+        "startYear": "2018",
+        "endYear": "2025"
+      },
+      {
+        "school": "Example Music Academy",
+        "level": "Piano",
+        "startYear": "2022",
+        "endYear": "2024"
+      }
+    ],
+    "awards": [
+      { "title": "校际朗诵比赛冠军", "year": "2024" },
+      { "title": "全港数学挑战赛金奖", "year": "2023" }
+    ]
+  }
+}
