@@ -1,0 +1,18 @@
+{
+  "resume": "resume.md",
+  "fields": {
+    "studentNameZh": "陈小美",
+    "surnameEn": "Chan",
+    "givenNameEn": "Siu Mei",
+    "gender": "Female",
+    "dateOfBirth": "2015-03-18",
+    "nationality": "Chinese",
+    "email": "chan.siumei@example.com",
+    "phone": "+852 6123 4567",
+    "address": "Flat 8B, 12 Example Road, Kowloon Tong, Kowloon",
+    "currentSchool": "St. Example Primary School",
+    "currentGrade": "Primary 5",
+    "fatherNameZh": "陈大文",
+    "motherNameZh": "李美芬"
+  }
+}

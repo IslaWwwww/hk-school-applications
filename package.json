@@ -1,0 +1,25 @@
+{
+  "name": "hk-school-applications",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "香港中小学申请助手：简历解析为结构化档案，并在申请网页自动填表",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "probe": "tsx scripts/probe.ts",
+    "probe:resume": "tsx scripts/probe.ts resume",
+    "probe:portal": "tsx scripts/probe.ts portal"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
