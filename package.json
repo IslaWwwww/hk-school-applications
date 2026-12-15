@@ -12,12 +12,21 @@
     "test": "vitest run",
     "probe": "tsx scripts/probe.ts",
     "probe:resume": "tsx scripts/probe.ts resume",
-    "probe:portal": "tsx scripts/probe.ts portal"
+    "probe:portal": "tsx scripts/probe.ts portal",
+    "eval:resume": "tsx scripts/eval-resume.ts",
+    "eval:matching": "tsx scripts/eval-matching.ts",
+    "build:extension": "tsx scripts/build-extension.ts",
+    "e2e": "tsx scripts/e2e-extension.ts",
+    "package:extension": "tsx scripts/package-extension.ts",
+    "gate": "npm run typecheck && npm test && npm run eval:resume && npm run eval:matching && npm run e2e && npm run package:extension"
   },
   "devDependencies": {
+    "@types/chrome": "^0.3.10",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
+    "playwright": "^1.66.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

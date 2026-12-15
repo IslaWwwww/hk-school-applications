@@ -4,6 +4,8 @@
 
 方法论参考 pstack 的 principle 技能。每个阶段都以可测量的结果收尾。
 
+> 实施状态（2026-12-15）：M0–M6 已按本路径实现，v0.1.0 通过 `npm run gate`（类型检查、94 个测试、解析评测、匹配评测、真实 Chromium E2E 137/137、发布包校验）。仓库内评测全部使用虚构简历与虚构门户夹具；真实学校门户实测、真实大模型端点联调、Chrome Web Store 提交审核属于外部步骤，见第 8 节。
+
 ## 1. 范围
 
 ### 核心功能
@@ -164,3 +166,24 @@
 ## 7. 总工期
 
 约 8–10 周单人节奏。
+
+## 8. 实施结果（2026-12-15）
+
+| 阶段 | 状态 | 交付与证据 | 与计划的偏差 / 已知限制 |
+| --- | --- | --- | --- |
+| M0 侦察与脚手架 | 已完成（虚构夹具） | TypeScript、Vitest、`probe`/评测脚本、`fixtures`、`reports`；4 个虚构门户 + 7 份虚构简历（`sample-student-a`–`g`） | 未做 10–20 份语料与真实门户抓取；门户以虚构夹具验证覆盖形状，真实门户清单待外部接入 |
+| M1 领域模型与字段字典 | 已完成 | `src/domain/`：28 个规范化字段（13 个核心）、中英文别名、校验器、国籍映射、档案确认与修改操作；`tests/domain.test.ts` 24 项；4 个门户字段全部可由字典/适配器覆盖 | 字典与站点适配器规则按虚构夹具验证，真实门户新标签需按反馈补别名 |
+| M2 简历到档案 | 已完成 | `src/resume/`：PDF / DOCX / TXT / MD 文本抽取；默认本地规则抽取器；可选 OpenAI 兼容大模型抽取器（BYOK，Schema 校验 + 原文 `sourceSnippet` 溯源 + 置信度）；人工修正落库 `hksa.corrections.v1` 并可导出；重复解析覆盖保存；`reports/eval-resume.md`：7 份、110 字段、正确 110、核心 100%、错填 0、漏填 0、溯源 100%、门槛通过 | 大模型解析仅完成实现与模拟单测，未使用真实模型端点实测；列表字段（教育经历、奖项）暂只读展示，逐项编辑需重新解析 |
+| M3 扫描与匹配引擎 | 已完成 | `src/matching/`：`scanForm` 支持 label、`aria-label`、`aria-labelledby`、`fieldset/legend`、placeholder 弱提示、开放 Shadow DOM、原生 input/textarea/select/radio/checkbox；确定性 `matchFields` 与 `buildFillPlan`，无大模型；`reports/eval-matching.md`：4 站点 47 字段，匹配/key/结构 100%，可填值精确率 100%，歧义 1 个误填 0，全部安全计数 0 | 不处理 iframe 内表单、非原生自定义下拉、多页向导；无标签兜底字段不猜测 |
+| M4 填写执行与插件界面 | 已完成 | `src/filling/` 原生 value/checked setter + `input`/`change` 事件（兼容受控组件）、默认跳过已有值、显式覆盖后可恢复旧值、撤销保留手动修改、永不提交；`src/extension/` MV3 弹窗、content script、storage、协议；`reports/e2e-report.md`：真实 Chromium 加载未打包扩展 137/137 检查通过，4 个虚构站点，关键字段错填 0，`submit` 事件计数 0 | 真实 Chrome 中真实学校门户尚未端到端实测；E2E 为 headless Chromium + 本地路由夹具；自动化环境以专用 E2E 构建授予夹具站点 host 权限，正式包无 `host_permissions` |
+| M5 站点适配与覆盖 | 已完成（虚构站点） | `src/adapters/` 注册表按域名+路径前缀命中；3 个虚构适配器（Brightpath / Harbour / Sunrise）+ 通用匹配兜底；每站独立夹具、期望清单、`tests/adapters.test.ts` 自动遍历、E2E 场景 A–D；`docs/supported-sites.md` 记录逐站成功率与已知限制 | 适配器只针对虚构站点；iframe、Shadow DOM 仅开放根、非原生下拉、多页向导需按真实站点逐个补齐 |
+| M6 发布与反馈闭环 | 已完成（仓库内）；商店提交待外部执行 | `scripts/package-extension.ts` 生成自校验 ZIP `dist/hk-school-application-helper-v0.1.0.zip` 并强制校验 MV3 权限仅为 `activeTab`/`scripting`/`storage` 且无 `host_permissions`；`docs/privacy-policy.md`、`docs/store-listing.md`、`docs/release-gates.md`、`docs/supported-sites.md`；弹窗加入填表流程引导与“导出修正记录”（`hksa.corrections.export.v1`）；`npm run gate` 统一门禁 | Chrome Web Store 开发者账号提交、图标/截图等商店素材、真实门户实测与真实模型端点联调需外部完成；当前包未内置图标文件 |
+
+### 验收指标对照
+
+| 阶段 | 计划指标 | 实测 |
+| --- | --- | --- |
+| M2 解析 | 核心字段准确率 ≥ 95%；漏填率与错填率分开报告；字段可溯源 | 核心 100.0%；错填 0、多填 0、漏填 0；溯源 100.0%（7 份虚构语料，110 字段） |
+| M3 匹配 | 字段识别与匹配准确率有实测数字；歧义字段零误填 | 结构一致 47/47；匹配 47/47；key 47/47；标签提取 46/47（1 个故意无标签）；歧义误填 0 |
+| M4 填表 | 3–5 个门户端到端通过；关键字段错填率 0；撤销有效 | 4 个虚构门户 E2E 137/137 通过；错填 0；撤销有效并保留手动修改；`submit` 事件 0（真实门户待外部验证） |
+| M5 覆盖 | 已支持站点清单；每站成功率与已知限制 | `docs/supported-sites.md` 列出 4 个虚构夹具的 100% 匹配准确率、E2E 结果与逐站限制 |
