@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>申请助手 · 交互原型</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">申</span>
+      <div>
+        <h1>申请助手 <span class="badge badge-demo">交互原型 · 虚构数据</span></h1>
+        <p class="tagline">上传简历 → 解析字段 → 在申请网页一键填入</p>
+      </div>
+    </div>
+    <button id="reset-demo" class="btn btn-ghost" type="button">重置演示</button>
+  </header>
+
+  <ol class="stepper" id="stepper" aria-label="流程步骤">
+    <li data-step="1" class="active"><span class="step-num">1</span>上传简历</li>
+    <li data-step="2"><span class="step-num">2</span>核对档案</li>
+    <li data-step="3"><span class="step-num">3</span>打开申请页</li>
+    <li data-step="4"><span class="step-num">4</span>预览并填入</li>
+  </ol>
+
+  <main>
+    <section id="view-upload" class="view active" aria-labelledby="upload-title">
+      <div class="card upload-card">
+        <h2 id="upload-title">上传学生简历</h2>
+        <p class="muted">上传后自动解析为结构化字段。原型仅支持文本格式（.txt / .md），真实产品将支持 PDF 与 DOCX。</p>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="选择或拖入简历文件">
+          <div class="dropzone-icon" aria-hidden="true">↑</div>
+          <p><strong>点击选择文件</strong>，或把简历拖到这里</p>
+          <p class="muted small">支持 .txt / .md · 数据仅保存在当前页面内存</p>
+          <input id="resume-file" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+        </div>
+
+        <div class="upload-actions">
+          <button id="use-sample" class="btn btn-primary" type="button">使用示例简历</button>
+          <button id="show-sample" class="btn btn-ghost" type="button">查看示例简历内容</button>
+        </div>
+
+        <pre id="sample-preview" class="code-preview" hidden></pre>
+
+        <p class="muted small prototype-note">原型说明：解析为本地规则模拟，未接入真实大模型；刷新页面即清空；不会自动提交申请。</p>
+      </div>
+    </section>
+
+    <section id="view-review" class="view" aria-labelledby="review-title">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 id="review-title">核对解析字段</h2>
+            <p id="review-summary" class="muted"></p>
+          </div>
+          <button id="back-to-upload" class="btn btn-ghost" type="button">重新上传</button>
+        </div>
+
+        <div id="fields-grid" class="fields-grid"></div>
+
+        <div class="review-actions">
+          <button id="to-apply" class="btn btn-primary" type="button">下一步：打开申请页</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-apply" class="view" aria-labelledby="apply-title">
+      <div class="section-head outside">
+        <div>
+          <h2 id="apply-title">申请网页（模拟）</h2>
+          <p class="muted">这是本地虚构的学校申请表单。点击右下角“申请助手”打开插件面板。</p>
+        </div>
+        <button id="back-to-review" class="btn btn-ghost" type="button">返回核对档案</button>
+      </div>
+
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="address">https://admissions.example-school.hk/apply</div>
+        </div>
+
+        <div class="browser-body">
+          <div class="portal-page" id="portal-page">
+            <div class="portal-head">
+              <div class="portal-crest" aria-hidden="true">ES</div>
+              <div>
+                <p class="portal-kicker">Example School · Admissions 2027/28</p>
+                <h3>Application for Admission</h3>
+                <p class="muted small">虚构示例表单 · 仅用于交互演示</p>
+              </div>
+            </div>
+
+            <form id="application-form" novalidate>
+              <h4>Student Information</h4>
+
+              <div class="form-field">
+                <label for="student-name-zh">學生中文姓名 Student Name (Chinese)</label>
+                <input id="student-name-zh" name="student_name_zh" type="text" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="surname">Surname</label>
+                  <input id="surname" name="surname" type="text" required>
+                </div>
+                <div class="form-field">
+                  <label for="given-name">Given Name</label>
+                  <input id="given-name" name="given_name" type="text" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="date-of-birth">Date of Birth</label>
+                  <input id="date-of-birth" name="date_of_birth" type="date" required>
+                </div>
+                <fieldset class="form-field">
+                  <legend>Gender</legend>
+                  <div class="radio-row">
+                    <label class="radio-option"><input type="radio" name="gender" value="female"> Female</label>
+                    <label class="radio-option"><input type="radio" name="gender" value="male"> Male</label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="email">Email Address</label>
+                  <input id="email" name="email" type="email" required>
+                </div>
+                <div class="form-field">
+                  <label for="phone">Contact Telephone</label>
+                  <input id="phone" name="phone" type="tel" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="address">Home Address</label>
+                <textarea id="address" name="address" rows="2"></textarea>
+              </div>
+
+              <h4>Current Schooling</h4>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="current-school">Current School</label>
+                  <input id="current-school" name="current_school" type="text">
+                </div>
+                <div class="form-field">
+                  <label for="applying-level">Level Applying For</label>
+                  <select id="applying-level" name="applying_level">
+                    <option value="">Please select</option>
+                    <option value="p1">Primary 1</option>
+                    <option value="p2">Primary 2</option>
+                    <option value="s1">Secondary 1</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="hkid-name">Name as shown on HKID</label>
+                  <input id="hkid-name" name="hkid_name" type="text">
+                </div>
+                <div class="form-field">
+                  <input id="home-tel" name="home_tel" type="tel" placeholder="Home telephone (evening)" aria-label="Home telephone (evening)">
+                </div>
+              </div>
+
+              <div class="form-field internal-ref">
+                <span class="muted small">Internal reference (leave blank)</span>
+                <input type="text">
+              </div>
+
+              <input type="hidden" name="form_token" value="fixture-token">
+
+              <button type="submit" class="portal-submit">Submit Application</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="plugin-fab" class="plugin-fab" type="button" hidden>
+    <span class="plugin-fab-mark" aria-hidden="true">申</span> 申请助手
+  </button>
+
+  <aside id="plugin-panel" class="plugin-panel" aria-label="申请助手面板" hidden></aside>
+
+  <div id="parsing" class="parsing" hidden>
+    <div class="parsing-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="parsing-status">正在读取简历…</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="demo.js" defer></script>
+</body>
+</html>
